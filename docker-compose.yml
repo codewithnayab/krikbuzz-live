@@ -1,0 +1,37 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  app-1:
+    build: .
+    environment:
+      PORT: 3001
+      REDIS_URL: redis://redis:6379
+      ENABLE_SIMULATOR: "true"
+      BALL_INTERVAL_MS: 2500
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+    ports:
+      - "3001:3001"
+    depends_on:
+      - redis
+    volumes:
+      - krikbuzz_data:/app/server/data
+
+  app-2:
+    build: .
+    environment:
+      PORT: 3002
+      REDIS_URL: redis://redis:6379
+      ENABLE_SIMULATOR: "false"
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+    ports:
+      - "3002:3002"
+    depends_on:
+      - redis
+    volumes:
+      - krikbuzz_data:/app/server/data
+
+volumes:
+  krikbuzz_data:
