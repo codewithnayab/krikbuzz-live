@@ -1,5 +1,7 @@
 const TOKEN_KEY = 'krikbuzz_token';
 const USER_KEY = 'krikbuzz_user';
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
+const WS_BASE = (import.meta.env.VITE_WS_BASE || '').replace(/\/$/, '');
 
 export function getStoredAuth() {
   try {
@@ -44,7 +46,8 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
   const authToken = token || getStoredAuth().token;
   if (authToken) headers.Authorization = `Bearer ${authToken}`;
 
-  const res = await fetch(path, {
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
@@ -61,6 +64,9 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
 }
 
 export function getWsUrl(matchId, sinceSeq = 0) {
+  if (WS_BASE) {
+    return `${WS_BASE}/ws?matchId=${encodeURIComponent(matchId)}&since=${encodeURIComponent(sinceSeq)}`;
+  }
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   return `${protocol}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${encodeURIComponent(sinceSeq)}`;
 }
