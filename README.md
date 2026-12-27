@@ -2,6 +2,8 @@
 
 A production-ready, mobile-first real-time cricket match centre engineered to deliver ball-by-ball updates in under a second, replay every missed delivery on reconnect, power live over predictions & leaderboards, moderate fan chat, and run grounded AI commentary & Q&A.
 
+Live Link:https://krikbuzz-live-ci5u.onrender.com
+
 ---
 
 ## Architecture
