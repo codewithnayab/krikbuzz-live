@@ -46,7 +46,7 @@ Add `REDIS_URL` to enable Redis pub/sub fan-out across multiple server instances
 npm run build
 npm start
 ```
-Open **http://localhost:3001** (live simulator starts automatically on match id `demo`).
+
 
 ### Development (hot reload)
 ```bash
@@ -59,7 +59,6 @@ npm run dev:client
 
 ### Seeded Admin Account
 - **Email**: `admin@krikbuzz.live`
-- **Password**: `Admin@Krikbuzz2026` (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`)
 
 ---
 
