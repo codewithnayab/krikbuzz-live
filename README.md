@@ -48,7 +48,7 @@ Add `REDIS_URL` to enable Redis pub/sub fan-out across multiple server instances
 npm run build
 npm start
 ```
-Open **http://localhost:3001** (live simulator starts automatically on match id `demo`).
+
 
 ### Development (hot reload)
 ```bash
